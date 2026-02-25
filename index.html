@@ -1,0 +1,1133 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lucas Moura – Personal Trainer</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        font-family: "Segoe UI", sans-serif;
+      }
+      body {
+        background: #000;
+        color: #fff;
+      }
+
+      /* SCROLLBAR */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0a0a0a;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #333;
+        border-radius: 3px;
+      }
+
+      /* NAVBAR */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        background: rgba(0, 0, 0, 0.85);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        padding: 0 2rem;
+        height: 70px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .nav-logo {
+        font-size: 1.1rem;
+        font-weight: 900;
+        color: #fff;
+        text-decoration: none;
+      }
+      .nav-logo span {
+        background: linear-gradient(to right, #ef4444, #b91c1c);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        align-items: center;
+      }
+      .nav-links a {
+        color: #9ca3af;
+        text-decoration: none;
+        font-size: 0.875rem;
+        font-weight: 500;
+        transition: color 0.2s;
+      }
+      .nav-links a:hover {
+        color: #fff;
+      }
+      .btn-nav {
+        padding: 0.6rem 1.2rem;
+        background: #dc2626;
+        color: #fff;
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: 0.85rem;
+        text-decoration: none;
+        transition:
+          background 0.2s,
+          box-shadow 0.2s;
+      }
+      .btn-nav:hover {
+        background: #b91c1c;
+        box-shadow: 0 0 20px rgba(220, 38, 38, 0.4);
+      }
+
+      /* HERO */
+      .hero {
+        position: relative;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        background: #000;
+      }
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+      }
+      .hero-bg img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top;
+        opacity: 0.4;
+      }
+      .hero-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to bottom,
+          rgba(0, 0, 0, 0.7),
+          rgba(0, 0, 0, 0.5),
+          #000
+        );
+      }
+      .hero-glow {
+        position: absolute;
+        top: 25%;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 600px;
+        height: 600px;
+        background: rgba(220, 38, 38, 0.08);
+        border-radius: 50%;
+        filter: blur(120px);
+      }
+      .hero-content {
+        position: relative;
+        z-index: 10;
+        text-align: center;
+        padding: 0 1.5rem;
+        max-width: 900px;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 16px;
+        border-radius: 999px;
+        border: 1px solid rgba(220, 38, 38, 0.3);
+        background: rgba(220, 38, 38, 0.1);
+        margin-bottom: 2rem;
+      }
+      .badge-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #ef4444;
+        animation: pulse 2s infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.4;
+        }
+      }
+      .badge span {
+        color: #f87171;
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      .hero h1 {
+        font-size: clamp(3.5rem, 10vw, 7rem);
+        font-weight: 900;
+        line-height: 0.9;
+        letter-spacing: -0.02em;
+      }
+      .hero h1 .red {
+        background: linear-gradient(to right, #ef4444, #b91c1c);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .hero p {
+        margin-top: 1.5rem;
+        font-size: 1.1rem;
+        color: #9ca3af;
+        max-width: 500px;
+        margin-left: auto;
+        margin-right: auto;
+        line-height: 1.7;
+      }
+      .hero p strong {
+        color: #fff;
+      }
+      .hero-btns {
+        margin-top: 2.5rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        justify-content: center;
+      }
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 1rem 2rem;
+        background: #dc2626;
+        color: #fff;
+        font-weight: 700;
+        font-size: 1rem;
+        border-radius: 12px;
+        text-decoration: none;
+        transition: all 0.3s;
+      }
+      .btn-primary:hover {
+        background: #b91c1c;
+        transform: scale(1.05);
+        box-shadow: 0 0 40px rgba(220, 38, 38, 0.35);
+      }
+      .btn-outline {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 1rem 2rem;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: #fff;
+        font-weight: 600;
+        font-size: 1rem;
+        border-radius: 12px;
+        text-decoration: none;
+        transition: all 0.3s;
+      }
+      .btn-outline:hover {
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      /* SECTION COMMONS */
+      section {
+        padding: 6rem 1.5rem;
+      }
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+      .section-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(220, 38, 38, 0.3);
+        background: rgba(220, 38, 38, 0.1);
+        margin-bottom: 1.5rem;
+      }
+      .section-badge span {
+        color: #f87171;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      .section-title {
+        font-size: clamp(2rem, 5vw, 3rem);
+        font-weight: 900;
+        line-height: 1.1;
+      }
+      .section-title .red {
+        background: linear-gradient(to right, #ef4444, #b91c1c);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      /* ABOUT */
+      .about {
+        background: #000;
+        position: relative;
+        overflow: hidden;
+      }
+      .about::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 400px;
+        height: 400px;
+        background: rgba(220, 38, 38, 0.04);
+        border-radius: 50%;
+        filter: blur(100px);
+        pointer-events: none;
+      }
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: center;
+      }
+      @media (max-width: 768px) {
+        .about-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .about-img-wrap {
+        position: relative;
+      }
+      .about-img-wrap img {
+        width: 100%;
+        max-width: 400px;
+        aspect-ratio: 3/4;
+        object-fit: cover;
+        border-radius: 16px;
+        display: block;
+        margin: 0 auto;
+      }
+      .about-img-border {
+        position: absolute;
+        bottom: -16px;
+        right: -16px;
+        width: calc(100% - 0px);
+        max-width: 400px;
+        height: 100%;
+        border: 2px solid rgba(220, 38, 38, 0.2);
+        border-radius: 16px;
+        margin: 0 auto;
+        left: 0;
+        right: auto;
+        transform: translateX(calc(50% - 200px + 16px)) translateY(16px);
+        pointer-events: none;
+        z-index: -1;
+      }
+      @media (max-width: 768px) {
+        .about-img-border {
+          display: none;
+        }
+      }
+      .about-text p {
+        color: #6b7280;
+        line-height: 1.8;
+        font-size: 1.05rem;
+        margin-top: 1.25rem;
+      }
+      .about-text p strong {
+        color: #fff;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        margin-top: 2.5rem;
+      }
+      .stat {
+        text-align: center;
+      }
+      .stat-icon {
+        color: #ef4444;
+        margin: 0 auto 0.5rem;
+      }
+      .stat-value {
+        font-size: 1.8rem;
+        font-weight: 900;
+        color: #fff;
+      }
+      .stat-label {
+        font-size: 0.75rem;
+        color: #6b7280;
+        margin-top: 0.25rem;
+      }
+
+      /* SERVICES */
+      .services {
+        background: #0a0a0a;
+        position: relative;
+        overflow: hidden;
+      }
+      .services::before {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 500px;
+        height: 500px;
+        background: rgba(220, 38, 38, 0.04);
+        border-radius: 50%;
+        filter: blur(120px);
+        pointer-events: none;
+      }
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+        margin-top: 3rem;
+      }
+      .service-card {
+        padding: 2rem;
+        border-radius: 16px;
+        background: rgba(0, 0, 0, 0.5);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        transition:
+          border-color 0.4s,
+          background 0.4s;
+      }
+      .service-card:hover {
+        border-color: rgba(220, 38, 38, 0.3);
+        background: rgba(220, 38, 38, 0.03);
+      }
+      .service-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background: rgba(220, 38, 38, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.25rem;
+        transition: background 0.3s;
+      }
+      .service-card:hover .service-icon {
+        background: rgba(220, 38, 38, 0.2);
+      }
+      .service-icon svg {
+        color: #ef4444;
+        width: 24px;
+        height: 24px;
+      }
+      .service-card h3 {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 0.75rem;
+      }
+      .service-card p {
+        color: #6b7280;
+        line-height: 1.7;
+        font-size: 0.95rem;
+      }
+      .services-cta {
+        text-align: center;
+        margin-top: 3.5rem;
+      }
+
+      /* RESULTS */
+      .results {
+        background: #000;
+        position: relative;
+        overflow: hidden;
+      }
+      .results-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+        margin-top: 3rem;
+      }
+      .result-card {
+        padding: 2rem;
+        border-radius: 16px;
+        background: #0a0a0a;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      .stars {
+        display: flex;
+        gap: 4px;
+        margin-bottom: 1rem;
+      }
+      .stars svg {
+        color: #ef4444;
+        fill: #ef4444;
+        width: 16px;
+        height: 16px;
+      }
+      .result-card blockquote {
+        color: #9ca3af;
+        font-style: italic;
+        line-height: 1.7;
+        margin-bottom: 1.5rem;
+        font-size: 0.95rem;
+      }
+      .result-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .result-name {
+        color: #fff;
+        font-weight: 700;
+      }
+      .result-badge {
+        padding: 0.4rem 1rem;
+        border-radius: 999px;
+        background: rgba(220, 38, 38, 0.1);
+        border: 1px solid rgba(220, 38, 38, 0.2);
+      }
+      .result-badge span {
+        color: #f87171;
+        font-weight: 700;
+        font-size: 0.85rem;
+      }
+
+      /* CTA */
+      .cta-section {
+        position: relative;
+        background: #0a0a0a;
+        overflow: hidden;
+        text-align: center;
+      }
+      .cta-section::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 600px;
+        height: 600px;
+        background: rgba(220, 38, 38, 0.08);
+        border-radius: 50%;
+        filter: blur(120px);
+        pointer-events: none;
+      }
+      .cta-section .container {
+        position: relative;
+        max-width: 750px;
+      }
+      .cta-section h2 {
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        font-weight: 900;
+        line-height: 1.1;
+      }
+      .cta-section p {
+        margin-top: 1.5rem;
+        color: #9ca3af;
+        font-size: 1.05rem;
+        line-height: 1.7;
+        max-width: 500px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .cta-btns {
+        margin-top: 2.5rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        justify-content: center;
+      }
+      .btn-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 1.25rem 2.5rem;
+        background: #dc2626;
+        color: #fff;
+        font-weight: 900;
+        font-size: 1.1rem;
+        border-radius: 16px;
+        text-decoration: none;
+        transition: all 0.3s;
+      }
+      .btn-cta:hover {
+        background: #b91c1c;
+        transform: scale(1.05);
+        box-shadow: 0 0 60px rgba(220, 38, 38, 0.4);
+      }
+      .cta-note {
+        margin-top: 1.5rem;
+        color: #4b5563;
+        font-size: 0.875rem;
+      }
+
+      /* FOOTER */
+      footer {
+        background: #000;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        padding: 3rem 1.5rem;
+      }
+      .footer-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+      }
+      .footer-logo {
+        font-size: 1.1rem;
+        font-weight: 900;
+        color: #fff;
+      }
+      .footer-logo span {
+        background: linear-gradient(to right, #ef4444, #b91c1c);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .footer-sub {
+        color: #6b7280;
+        font-size: 0.85rem;
+        margin-top: 0.25rem;
+      }
+      .footer-links {
+        display: flex;
+        gap: 1.5rem;
+      }
+      .footer-links a {
+        color: #6b7280;
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .footer-links a:hover {
+        color: #ef4444;
+      }
+      .footer-bottom {
+        max-width: 1100px;
+        margin: 2rem auto 0;
+        padding-top: 2rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        text-align: center;
+        color: #374151;
+        font-size: 0.85rem;
+      }
+
+      /* WHATSAPP FLOAT */
+      .wa-float {
+        position: fixed;
+        bottom: 1.5rem;
+        right: 1.5rem;
+        z-index: 200;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: #22c55e;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 0 30px rgba(34, 197, 94, 0.4);
+        text-decoration: none;
+        transition: all 0.3s;
+      }
+      .wa-float:hover {
+        background: #16a34a;
+        transform: scale(1.1);
+        box-shadow: 0 0 40px rgba(34, 197, 94, 0.6);
+      }
+      .wa-float svg {
+        width: 28px;
+        height: 28px;
+        fill: #fff;
+      }
+
+      /* RESPONSIVE NAV */
+      @media (max-width: 768px) {
+        .nav-links {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav>
+      <a href__="#inicio" class="nav-logo">LUCAS <span>MOURA</span></a>
+      <div class="nav-links">
+        <a href__="#sobre">Sobre</a>
+        <a href__="#servicos">Serviços</a>
+        <a href__="#resultados">Resultados</a>
+        <a
+          href__="https://wa.me/5574981060525?text=Ol%C3%A1%20Lucas!"
+          target="_blank"
+          class="btn-nav"
+          >CONTATO</a
+        >
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <div class="hero-bg">
+        <img
+          src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/user_699dfd72b08fbf76ee54233e/954fc0c05_IMG_6131.jpg"
+          alt="Lucas Moura"
+        />
+        <div class="hero-overlay"></div>
+      </div>
+      <div class="hero-glow"></div>
+      <div class="hero-content">
+        <div class="badge">
+          <div class="badge-dot"></div>
+          <span>Personal Trainer</span>
+        </div>
+        <h1>LUCAS<br /><span class="red">MOURA</span></h1>
+        <p>
+          Transforme seu corpo e sua vida com treinos personalizados focados em
+          <strong>estética</strong> e <strong>emagrecimento</strong>.
+        </p>
+        <div class="hero-btns">
+          <a
+            href__="https://wa.me/5574981060525?text=Ol%C3%A1%20Lucas!%20Gostaria%20de%20saber%20mais%20sobre%20seus%20planos%20de%20treino."
+            target="_blank"
+            class="btn-primary"
+          >
+            <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+              />
+            </svg>
+            COMECE AGORA
+          </a>
+          <a href__="#sobre" class="btn-outline">SAIBA MAIS</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section class="about" id="sobre">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-img-wrap">
+            <img
+              src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/user_699dfd72b08fbf76ee54233e/954fc0c05_IMG_6131.jpg"
+              alt="Lucas Moura Personal Trainer"
+            />
+            <div class="about-img-border"></div>
+          </div>
+          <div class="about-text">
+            <div class="section-badge"><span>Sobre Mim</span></div>
+            <h2 class="section-title">
+              Seu corpo é o seu <span class="red">projeto</span>
+            </h2>
+            <p>
+              Sou Lucas Moura, personal trainer especializado em
+              <strong>estética corporal</strong> e
+              <strong>emagrecimento</strong>. Minha missão é transformar vidas
+              através de treinos inteligentes e planejamento nutricional
+              personalizado.
+            </p>
+            <p>
+              Cada aluno recebe um programa exclusivo, desenvolvido para
+              alcançar resultados reais e sustentáveis. Não existe fórmula
+              mágica — existe
+              <strong>método, disciplina e acompanhamento</strong>.
+            </p>
+            <div class="stats">
+              <div class="stat">
+                <div class="stat-value">50+</div>
+                <div class="stat-label">Alunos Transformados</div>
+              </div>
+              <div class="stat">
+                <div class="stat-value">5+</div>
+                <div class="stat-label">Anos de Experiência</div>
+              </div>
+              <div class="stat">
+                <div class="stat-value">100%</div>
+                <div class="stat-label">Foco em Resultados</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section class="services" id="servicos">
+      <div class="container">
+        <div style="text-align: center">
+          <div class="section-badge"><span>Serviços</span></div>
+          <h2 class="section-title">
+            O que eu posso fazer <span class="red">por você</span>
+          </h2>
+        </div>
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M6 5v14M18 5v14M6 12h12M3 8h3M18 8h3M3 16h3M18 16h3" />
+              </svg>
+            </div>
+            <h3>Treino Personalizado</h3>
+            <p>
+              Programas de treino 100% individualizados para seu biotipo,
+              objetivo e rotina.
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M2 20h20M6 20V10l6-6 6 6v10M10 20v-5h4v5" />
+              </svg>
+            </div>
+            <h3>Acompanhamento Nutricional</h3>
+            <p>
+              Orientação alimentar estratégica para potencializar seus
+              resultados.
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+              </svg>
+            </div>
+            <h3>Avaliação Física</h3>
+            <p>
+              Análise completa de composição corporal para monitorar sua
+              evolução.
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+              </svg>
+            </div>
+            <h3>Emagrecimento</h3>
+            <p>
+              Protocolos avançados para perda de gordura com preservação de
+              massa muscular.
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+                />
+              </svg>
+            </div>
+            <h3>Estética Corporal</h3>
+            <p>
+              Treinos focados em hipertrofia e definição para o shape dos seus
+              sonhos.
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </div>
+            <h3>Consultoria Online</h3>
+            <p>
+              Acompanhamento remoto completo para treinar de qualquer lugar do
+              mundo.
+            </p>
+          </div>
+        </div>
+        <div class="services-cta">
+          <a
+            href__="https://wa.me/5574981060525?text=Ol%C3%A1%20Lucas!%20Gostaria%20de%20saber%20mais%20sobre%20seus%20servi%C3%A7os."
+            target="_blank"
+            class="btn-primary"
+          >
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+              />
+            </svg>
+            AGENDE SUA AVALIAÇÃO
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTADOS -->
+    <section class="results" id="resultados">
+      <div class="container">
+        <div style="text-align: center">
+          <div class="section-badge"><span>Resultados</span></div>
+          <h2 class="section-title">
+            Transformações <span class="red">reais</span>
+          </h2>
+          <p
+            style="
+              color: #6b7280;
+              margin-top: 1rem;
+              max-width: 500px;
+              margin-left: auto;
+              margin-right: auto;
+            "
+          >
+            Resultados de alunos que confiaram no processo e seguiram o método.
+          </p>
+        </div>
+        <div class="results-grid">
+          <div class="result-card">
+            <div class="stars">
+              <svg viewBox="0 0 24 24">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                />
+              </svg>
+              <svg viewBox="0 0 24 24">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                />
+              </svg>
+              <svg viewBox="0 0 24 24">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                />
+              </svg>
+              <svg viewBox="0 0 24 24">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                />
+              </svg>
+              <svg viewBox="0 0 24 24">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                />
+              </svg>
+            </div>
+            <blockquote>
+              "O Lucas mudou completamente minha relação com o treino. Resultado
+              incrível!"
+            </blockquote>
+            <div class="result-footer">
+              <span class="result-name">João P.</span>
+              <div class="result-badge"><span>-18kg em 4 meses</span></div>
+            </div>
+          </div>
+          <div class="result-card">
+            <div class="stars">
+              <svg viewBox="0 0 24 24">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                />
+              </svg>
+              <svg viewBox="0 0 24 24">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                />
+              </svg>
+              <svg viewBox="0 0 24 24">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                />
+              </svg>
+              <svg viewBox="0 0 24 24">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                />
+              </svg>
+              <svg viewBox="0 0 24 24">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                />
+              </svg>
+            </div>
+            <blockquote>
+              "Nunca achei que fosse possível chegar nesse shape. Gratidão
+              eterna!"
+            </blockquote>
+            <div class="result-footer">
+              <span class="result-name">Maria S.</span>
+              <div class="result-badge"><span>-12kg em 3 meses</span></div>
+            </div>
+          </div>
+          <div class="result-card">
+            <div class="stars">
+              <svg viewBox="0 0 24 24">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                />
+              </svg>
+              <svg viewBox="0 0 24 24">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                />
+              </svg>
+              <svg viewBox="0 0 24 24">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                />
+              </svg>
+              <svg viewBox="0 0 24 24">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                />
+              </svg>
+              <svg viewBox="0 0 24 24">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                />
+              </svg>
+            </div>
+            <blockquote>
+              "Treinos inteligentes e acompanhamento de verdade. Super
+              recomendo!"
+            </blockquote>
+            <div class="result-footer">
+              <span class="result-name">Carlos R.</span>
+              <div class="result-badge"><span>+8kg de massa magra</span></div>
+            </div>
+          </div>
+          <div class="result-card">
+            <div class="stars">
+              <svg viewBox="0 0 24 24">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                />
+              </svg>
+              <svg viewBox="0 0 24 24">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                />
+              </svg>
+              <svg viewBox="0 0 24 24">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                />
+              </svg>
+              <svg viewBox="0 0 24 24">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                />
+              </svg>
+              <svg viewBox="0 0 24 24">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                />
+              </svg>
+            </div>
+            <blockquote>
+              "Transformação total! Minha autoestima voltou e me sinto outra
+              pessoa."
+            </blockquote>
+            <div class="result-footer">
+              <span class="result-name">Ana L.</span>
+              <div class="result-badge"><span>-22kg em 6 meses</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+      <div class="container">
+        <h2>Pronto para sua <span class="red">transformação</span>?</h2>
+        <p>
+          Não espere mais. O melhor momento para começar é agora. Entre em
+          contato e dê o primeiro passo rumo ao corpo que você sempre quis.
+        </p>
+        <div class="cta-btns">
+          <a
+            href__="https://wa.me/5574981060525?text=Ol%C3%A1%20Lucas!%20Quero%20come%C3%A7ar%20minha%20transforma%C3%A7%C3%A3o!"
+            target="_blank"
+            class="btn-cta"
+          >
+            <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+              />
+            </svg>
+            FALE COMIGO NO WHATSAPP
+          </a>
+        </div>
+        <p class="cta-note">
+          Resposta em até 24 horas • Primeira consulta gratuita
+        </p>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-inner">
+        <div>
+          <div class="footer-logo">LUCAS <span>MOURA</span></div>
+          <div class="footer-sub">
+            Personal Trainer • Estética & Emagrecimento
+          </div>
+        </div>
+        <div class="footer-links">
+          <a href__="https://wa.me/5574981060525" target="_blank">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+              />
+            </svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2025 Lucas Moura Personal Trainer. Todos os direitos reservados.
+      </div>
+    </footer>
+
+    <!-- WHATSAPP FLUTUANTE -->
+    <a
+      href__="https://wa.me/5574981060525?text=Ol%C3%A1%20Lucas!%20Vim%20pelo%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es."
+      target="_blank"
+      class="wa-float"
+    >
+      <svg viewBox="0 0 24 24">
+        <path
+          d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+        />
+      </svg>
+    </a>
+  </body>
+</html>
